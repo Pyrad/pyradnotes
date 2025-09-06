@@ -983,7 +983,13 @@ alias cgdb='/home/Pyrad/procs/cgdb/bin/cgdb'
   - 搜索命令：`pacman -Ss cmake`，然后查找对应的binary
   - 安装命令：`pacman -S mingw64/mingw-w64-x86_64-cmake`
 
+#### 安装MSYS2版本的`openssh`
 
+如果要利用`ssh-keygen`生成key的话，需要安装`ssh`，msys2中就是`openssh`
+
+```shell
+pacman -S openssh
+```
 
 #### 安装MSYS2版本的`clang`
 
