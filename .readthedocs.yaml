@@ -1,0 +1,21 @@
+# Read the Docs build configuration (config file v2).
+# https://docs.readthedocs.io/en/stable/config-file/v2.html
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+
+sphinx:
+  configuration: source/conf.py
+  # Strict mode: the legacy source warnings were cleared on 2026-11-14
+  # (`sphinx-build -W --keep-going` passes locally). Keep regressions out.
+  fail_on_warning: true
+
+# HTML only: PDF/EPUB require a XeLaTeX setup with CJK fonts on the builder.
+formats: []
+
+python:
+  install:
+    - requirements: requirements.txt

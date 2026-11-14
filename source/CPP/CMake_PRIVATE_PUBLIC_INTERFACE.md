@@ -120,7 +120,7 @@ include_directories(hello-world/world)
 
 本文源自：[https://zhuanlan.zhihu.com/p/493493849](https://zhuanlan.zhihu.com/p/493493849)
 
-### 实验设置
+## 实验设置
 
 为了验证这三种链接选项的作用，做了一个小实验。项目结构如下：
 
@@ -228,7 +228,7 @@ export LD_LIBRARY_PATH=$(pwd)
 
 （这里要设置`LD_LIBRARY_PATH`环境变量，大家可以查一查这个东西是干嘛的 ）
 
-### 理论解释
+## 理论解释
 
 CMake官方对链接选项的解释异常晦涩难懂（其官方文档整体都是这个晦涩难懂的风格...），在stackoverflow上查到一个很好的解释，CMake的三种依赖关系分别对应于：
 
@@ -241,7 +241,7 @@ CMake官方对链接选项的解释异常晦涩难懂（其官方文档整体都
 > **PUBLIC**  
 > 等于PRIVATE加INTERFACE，bar.h包含了foo.h，且bar.cpp引用了foo的符号。此时，app包含了foo.h，可以引用foo的符号。
 
-### 实验结果
+## 实验结果
 
 按照上面的理论解释，更改CMakeLists.txt中的链接选项，同时对应更改源码，得到如下实验结果：
 

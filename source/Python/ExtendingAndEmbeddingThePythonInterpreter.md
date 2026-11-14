@@ -2840,11 +2840,11 @@ CPython对应的C扩展，就是一个动态库，在Windows下名字后缀是 `
 PyObject *PyInit_modulename(void)
 ```
 
-它要么返回一个完全初始化的模块，要么返回一个 `PyModuleDef` 对象。细节可以查看 [Initializing C modules](../c-api/module.html#initializing-modules) 。
+它要么返回一个完全初始化的模块，要么返回一个 `PyModuleDef` 对象。细节可以查看 [Initializing C modules](https://docs.python.org/3/c-api/module.html#initializing-modules) 。
 
-如果模块名中字符都是 ASCII，那么初始化函数的名字形式必须是 `PyInit_<moduleName>` ，其中 `<moduleName>` 就是模块的名称。当使用多阶段初始化（[Multi-phase initialization](../c-api/module.html#multi-phase-initialization),）时，允许模块的名称是非ASCII字符。在这种情况下，初始化函数的名字形式必须是 `PyInitU_<moduleName>` ，其中，`<moduleName>` 的编码是 _punycode_ ，并且其中的短线（hyphen）要被替换为下划线（underscore），下面的函数返回正确的初始化函数名称：
+如果模块名中字符都是 ASCII，那么初始化函数的名字形式必须是 `PyInit_<moduleName>` ，其中 `<moduleName>` 就是模块的名称。当使用多阶段初始化（[Multi-phase initialization](https://docs.python.org/3/c-api/module.html#multi-phase-initialization),）时，允许模块的名称是非ASCII字符。在这种情况下，初始化函数的名字形式必须是 `PyInitU_<moduleName>` ，其中，`<moduleName>` 的编码是 _punycode_ ，并且其中的短线（hyphen）要被替换为下划线（underscore），下面的函数返回正确的初始化函数名称：
 
-```cpp
+```text
 def initfunc_name(name):
     try:
         suffix = b'_' + name.encode('ascii')
@@ -2883,7 +2883,7 @@ python setup.py build
 
 就会编译文件 `demo.c` ，在 `build` 目录下生成一个名字叫做 `demo` 的模块扩展。根据不同的系统平台，这个模块所在的目录可能是 `build/lib.system` ，并且名称可能是 `demo.so` 或 `demo.pyd` 。
 
-在文件 `setup.py` 中，所有的操作都是在 `setup` 函数中进行的。它接受一些字典参数（因此可以传递不同个数的参数），前面的例子中的参数，只是其中的一部分。特别地，例子中指出了需要构建包的元信息（meta-information），这个元信息描述了包的内容。一般地，一个包要包含额外的一些模块，比如Python source modulle，documentation，subpackage等等。参考 [Distributing Python Modules (Legacy version)](../distutils/index.html#distutils-index) 中关于 distutils 的功能，而本节只是讲述如何构建模块扩展。
+在文件 `setup.py` 中，所有的操作都是在 `setup` 函数中进行的。它接受一些字典参数（因此可以传递不同个数的参数），前面的例子中的参数，只是其中的一部分。特别地，例子中指出了需要构建包的元信息（meta-information），这个元信息描述了包的内容。一般地，一个包要包含额外的一些模块，比如Python source modulle，documentation，subpackage等等。参考 [Distributing Python Modules (Legacy version)](https://docs.python.org/3.11/distutils/index.html#distutils-index) 中关于 distutils 的功能，而本节只是讲述如何构建模块扩展。
 
 为了更好地组织驱动脚本 `setup.py` ，常常预先计算要传递给函数 `setup()` 的参数。前面的例子中，`setup()` 函数的 `ext_modules` 参数是一个模块扩展的列表，每一个都是这个扩展的一个实例（？）。本节的例子中，定义了一个叫做 `demo` 的扩展，它是通过编一个单独的文件 `demo.c` 而得到的。
 
@@ -2938,7 +2938,7 @@ python setup.py install
 python setup.py sdist
 ```
 
-在另外一些情况下，源码发行包需要包含一些额外的文件，这需要通过一个 `MANIFEST.in` 的文件实现，具体参考 [Specifying the files to distribute](../distutils/sourcedist.html#manifest) 。
+在另外一些情况下，源码发行包需要包含一些额外的文件，这需要通过一个 `MANIFEST.in` 的文件实现，具体参考 [Specifying the files to distribute](https://docs.python.org/3.11/distutils/sourcedist.html#manifest) 。
 
 如果已经成功创建了源码发行包，维护者同时也能创建二进制发行包。根据不同的平台，可以执行如下两条命令之一：
 

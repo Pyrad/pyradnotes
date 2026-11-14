@@ -6,3 +6,19 @@ build/
 
 ### Ignore the Obsidian project files
 .obsidian/
+
+### Python / build caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+### OS / editor junk
+Thumbs.db
+.DS_Store
+*.swp
+*.tmp
+
+### Local WorkBuddy workspace data (logs, analysis output)
+.workbuddy/

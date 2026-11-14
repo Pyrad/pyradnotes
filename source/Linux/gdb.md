@@ -69,7 +69,7 @@ ptype variable_name
 
 Check the `main` function located in which symbol/binary
 
-```gdb
+```text
 info symbol main
 ```
 
@@ -248,13 +248,13 @@ Links
 
 其次，才能在 `gdb` 中使用如下命令查看宏
 
-```gdb
+```text
 info macro <MACRO>
 ```
 
 或者使用如下命令
 
-```gdb
+```text
 macro expand <MACRO>
 ```
 
@@ -366,13 +366,13 @@ gdb --configuration
 
 然后在gdb中直接source即可
 
-```gdb
+```text
 (gdb) source myPyCmds.py
 ```
 
 也可直接在gdb中键入命令`py`，进入Python prompt，输入Python代码结束之后，以`end`结尾并回车，即可执行输入的Python代码。
 
-```gdb
+```text
 (gdb) py
 > import gdb
 > val = gdb.Value(0)
@@ -396,20 +396,20 @@ val = gdb.parse_and_eval(cxx_var_name_str )
 
 在使用pretty-printer的时候，如果发生错误，可能只显示简短的异常信息，例如，
 
-```gdb
+```text
 (gdb) p uptr_var
 $112 = Python Exception <type 'exceptions.TypeError'> expected string or buffer:
 ```
 
 如果要查看更多信息，需要在gdb中设置`set pyathon print-stack [full|message]`：
 
-```gdb
+```text
 (gdb) set python print-stack full
 ```
 
 然后就可以打印并查看更详细的错误信息，
 
-```gdb
+```text
 (gdb) p overflow_filter
 $113 = Traceback (most recent call last):
   File "$TO_GDB_PYTHON_DIR/libstdcxx/v6/printers.py", line 144, in to_string
@@ -423,7 +423,7 @@ TypeError: expected string or buffer
 
 可以在查看详细信息之后，把显示方式改回默认值：
 
-```gdb
+```text
 (gdb) set python print-stack message
 ```
 
@@ -475,7 +475,7 @@ class UniquePointerPrinter:
 
 [Show the location of the executable in GDB](https://stackoverflow.com/questions/71518645/show-the-location-of-the-executable-in-gdb)
 
-```gdb
+```text
 info file
 ```
 
@@ -489,7 +489,7 @@ info file
 
 假设 `vec` 是一个 `std::vector<int>`。
 
-```gdb
+```text
 (gdb) p vec._M_impl._M_finish
 $2 = (int *) 0x0
 
@@ -605,19 +605,19 @@ info line variable_name
 
 （1）函数原型
 
-```gdb
+```text
 info address function_name
 ```
 
 （2）函数定义文件（以及行号）
 
-```gdb
+```text
 info line *function_name
 ```
 
 （2）函数源码
 
-```gdb
+```text
 list function_name
 ```
 

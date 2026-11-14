@@ -125,7 +125,6 @@ flex program 分三部分，由 `%%` 分开
 
 #### Putting Flex and Bison Together
 
----
 
 **本节的例子** [fb1-3](#fb1-3)
 
@@ -141,7 +140,6 @@ flex program 分三部分，由 `%%` 分开
 #### Tokens and Values
 
 
----
 
 **本节的例子** [fb1-4](#fb1-4)
 
@@ -171,7 +169,7 @@ Type-3 language
 BNF = Backus-Naur Form （巴科斯-诺尔范式）
 
 
-```yacc
+```text
 <exp> ::= <factor>
       | <exp> + <factor>
 <factor> ::= NUMBER
@@ -224,7 +222,7 @@ bison 规则中，使用的是单个分号 `;` 用来分隔不同的rule。
 
 文件 `fb1-5.l`
 
-```cpp
+```text
 /* File: fb1-5.l */
 
 /* recognize tokens for the calculator and print them out */
@@ -335,7 +333,7 @@ punctuation n. 标点符号，标点符号用法
 
 一个用来匹配 Fortan-style 的数字的正则表达式
 
-```flex
+```text
 [-+]?([0-9]*\.?[0-9]+|[0-9]+\.)(E(+|-)?[0-9]+)?
 ```
 
@@ -361,7 +359,7 @@ Flex 提供了叫 start state 的状态，用来解决和上下文相关的 toke
 
 本节的例子 `fb2-1`
 
-```cpp
+```text
 /* File: fb2-1.l */
 
 /* fb2-1 even more like unix wc with explicit input */
@@ -462,7 +460,7 @@ flex 也通过了 `YY_NEW_FILE` ，它相当于是 `yyrestart(yyin)` 。
 
 本节的例子 `fb2-2`
 
-```cpp
+```text
 /* File: fb2-2.l */
 
 /* fb2-2 read several files */
@@ -619,7 +617,7 @@ Flex 还提到了两个宏 `inptu()` 和 `unput()`。
 早期版本的 lex 的行为，会在scanner 的结束处加入类似如下的规则，
 用来匹配input中没有匹配到其他pattern的字符串，然后拷贝到输出里去。
 
-```flex
+```text
 . ECHO;
 
 #define ECHO fwrite(yytext, yyleng, 1, yyout)
@@ -641,7 +639,7 @@ Flex 还提到了两个宏 `inptu()` 和 `unput()`。
 
 本节的例子 `fb2-3`
 
-```cpp
+```text
 /* File: fb2-3.l */
 
 /* fb2-3 skeleton for include files */
@@ -771,7 +769,7 @@ flex 默认会定义一个叫做 `INITIAL` 的 start state 。
 在rule部分，用尖括号 `<` `>` 括起来的 start state ，后面跟上要匹配的pattern，
 表示只有在这种 start state 的情况下，这种 pattern才能被匹配到。如下，
 
-```cpp
+```text
 %x IFILE
 <IFILE>[^ \t\n\">]+ { /* ... */ }
 ```
@@ -814,7 +812,7 @@ Bison parser 把它当做是输入的终结标识。
 
 本节的例子 `fb2-4`
 
-```cpp
+```text
 /* File: fb2-4.l */
 
 /* fb2-4 text concordance */
@@ -1066,7 +1064,7 @@ fb2-4:	fb2-4.l
 
 本节的例子 `fb2-5
 
-```cpp
+```text
 /* File: fb2-5.l */
 
 /* fb2-5 C cross-ref */
@@ -1452,7 +1450,7 @@ fb2-5:	fb2-5.l
 在 lex 文件的 declaration 部分，似乎可以对pattern起名字，以便后续使用。
 比如，例子里面给如下三个pattern起了名字，
 
-```flex
+```text
 UCN (\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8})
 EXP ([Ee][-+]?[0-9]+)
 ILEN ([Uu](L|l|LL|ll)?|(L|l|LL|ll)[Uu]?)
@@ -1462,7 +1460,7 @@ ILEN ([Uu](L|l|LL|ll)?|(L|l|LL|ll)[Uu]?)
 
 ### How a Bison Parser Matches Its Input
 
-```yacc
+```text
 statement: NAME '=' expression
 
 expression: NUMBER '+' NUMBER
@@ -1515,7 +1513,7 @@ fred = 12 + 13
 
 假设有如下的 rule ，
 
-```yacc
+```text
 statement: NAME '=' expression
 
 expression: NUMBER '+' NUMBER
@@ -1560,7 +1558,7 @@ fred = 12 + 13
 
 而这个时候，栈中的内容 `12 + 13` 对应的是下面 rule 的右侧（RHS），
 
-```yacc
+```text
 expression: NUMBER '+' NUMBER
             | NUMBER '−' NUMBER
 ```
@@ -1608,7 +1606,7 @@ LALR 不能 parse 的语法
 
 比如有如下的 rule ，
 
-```yacc
+```text
 phrase   : cart_animal AND CART
          | work_animal AND PLOW
 
@@ -1634,7 +1632,7 @@ work_animal: HORSE | OX
 
 为了使得 bison parser 能够区分，可以把第一条 rule 改成如下的形式，
 
-```yacc
+```text
 phrase   : cart_animal CART
          | work_animal PLOW
 
@@ -1699,7 +1697,7 @@ bison parser 可以允许 symbol（token 和 nonterminals）关联到一个值�
 
 比如这里定义两种类型 `a` 和 `d` ，分别表示一个 AST 的指针类型，和一个 `double` 类型。
 
-```yacc
+```text
 %union {
    struct ast *a;
    double d;
@@ -1712,7 +1710,7 @@ bison parser 可以允许 symbol（token 和 nonterminals）关联到一个值�
 
 比如，下面的例子中，声明了 `NUMBER` 这个 token 对应一个值，其值的类型是 `double`。而 `EOL` 只是被声明是 token，没有关联一个值。
 
-```yacc
+```text
 %token <d> NUMBER
 %token EOL
 ```
@@ -1736,7 +1734,7 @@ $$ = $1;
 
 文件 `fb3-1.l`
 
-```cpp
+```text
 /* File: fb3-1.l */
 
 /* recognize tokens for the calculator */
@@ -1992,7 +1990,7 @@ fb3-1:	fb3-1.l fb3-1.y fb3-1.h fb3-1funcs.c
 比如，因为已经在 yacc 中声明了 token `NUMBER` 是一个 `<d>` ，即浮点类型，那么 `flex` 在处理时，如果要取得对应的值，
 并把这个值设置到 `yylval` 中时，就需要使用 `yylval` 了（bison中可以不用这样写），然后才能返回这个 token `NUMBER`。
 
-```lex
+```text
 [0-9]+"."[0-9]*{EXP}? | "."?[0-9]+{EXP}? {
 											yylval.d = atof(yytext); return NUMBER;
 										 }
@@ -2021,7 +2019,7 @@ fb3_1: fb3_1.l fb3_1.y fb3_1.h
 
 假如有如下的 rule，
 
-```yacc
+```text
 %type <a> exp
 
 %%
@@ -2057,14 +2055,14 @@ exp: exp '+' exp { $$ = newast('+', $1,$3); }
 
 那么此时，它可以直接按照 rule
 
-```yacc
+```text
 exp: exp '+' exp { $$ = newast('+', $1,$3); }
 ```
 
 产生reduce，或者，读入下一个 token （即 `*` ），再把 `*` 压入栈，并且等到下次再
 遇到 `exp` 的时候，根据 rule
 
-```yacc
+```text
 exp: exp '*' exp { $$ = newast('*', $1,$3); }
 ```
 
@@ -2075,13 +2073,12 @@ exp: exp '*' exp { $$ = newast('*', $1,$3); }
 ### An Advanced Calculator
 
 
----
 
 本节的例子 `fb3-2`
 
 文件 `fb3-2.l`
 
-```cpp
+```text
 /* File: fb3-2.l */
 
 /* recognize tokens for the calculator */
@@ -2885,7 +2882,7 @@ fb3-2:	fb3-2.l fb3-2.y fb3-2.h fb3-2funcs.c
 
 ### File: fb1-1.l
 
-```cpp
+```text
 /* File: fb1-1.l */
 
 /* fb1-1 just like unix wc */
@@ -2957,7 +2954,7 @@ fb1-2:  fb1-2.l
 
 ### File: fb1-3.l
 
-```cpp
+```text
 /* File: fb1-3.l */
 
 /* recognize tokens for the calculator and print them out */
@@ -2989,7 +2986,7 @@ fb1-3:  fb1-3.l
 
 ### File: fb1-4.l
 
-```cpp
+```text
 /* File: fb1-4.l */
 
 /* recognize tokens for the calculator and print them out */
@@ -3050,7 +3047,7 @@ fb1-4:  fb1-4.l
 
 ### File: fb1-5.l
 
-```cpp
+```text
 /* File: fb1-5.l */
 
 /* recognize tokens for the calculator and print them out */
@@ -3143,7 +3140,7 @@ fb1-5:	fb1-5.l fb1-5.y
 
 ### File: fb2-1.l
 
-```cpp
+```text
 /* File: fb2-1.l */
 
 /* fb2-1 even more like unix wc with explicit input */
@@ -3195,7 +3192,7 @@ fb2-1:	fb2-1.l
 
 ### File: fb2-2.l
 
-```cpp
+```text
 /* File: fb2-2.l */
 
 /* fb2-2 read several files */
@@ -3267,7 +3264,7 @@ fb2-2:	fb2-2.l
 
 ### File: fb2-3.l
 
-```cpp
+```text
 /* File: fb2-3.l */
 
 /* fb2-3 skeleton for include files */
@@ -3388,7 +3385,7 @@ fb2-3:	fb2-3.l
 
 ### File: fb2-4.l
 
-```cpp
+```text
 /* File: fb2-4.l */
 
 /* fb2-4 text concordance */
@@ -3612,7 +3609,7 @@ fb2-4:	fb2-4.l
 
 ### File: fb2-5.l
 
-```cpp
+```text
 /* File: fb2-5.l */
 
 /* fb2-5 C cross-ref */
@@ -3994,7 +3991,7 @@ fb2-5:	fb2-5.l
 
 ### File: fb3-1.l
 
-```cpp
+```text
 /* File: fb3-1.l */
 
 /* recognize tokens for the calculator */
@@ -4239,7 +4236,7 @@ fb3-1:	fb3-1.l fb3-1.y fb3-1.h fb3-1funcs.c
 
 ### File: fb3-2.l
 
-```cpp
+```text
 /* File: fb3-2.l */
 
 /* recognize tokens for the calculator */

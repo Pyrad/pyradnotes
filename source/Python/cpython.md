@@ -221,7 +221,7 @@ In [7]:
 
 And running the tests...
 
-```python
+```text
 In [8]:
 
 !./test_mylib
@@ -235,7 +235,7 @@ Our task now is to create a simple wrapper for this `MyArray` structure which 
 
 Let's start by ignoring the Buffer protocol entirely, and simply create a Python wrapper of the `MyArray` object:
 
-```python
+```text
 In [9]:
 
 %%file pymyarray.c
@@ -357,7 +357,7 @@ setup(ext_modules=[Extension("pymyarray", ["pymyarray.c"])])
 
 Overwriting setup.py
 
-```python
+```text
 In [11]:
 
 !python setup.py build_ext --inplace
@@ -420,7 +420,7 @@ What the buffer interface does is allow you to define a function which construct
 
 For our simple 1D array example, we won't be using the full extent of this interface, but it's an easy extension of what we're doing here. Let's create a `pymyarray2` module, copying and pasting much of the above code, and adding the buffer protocol hooks along the way:
 
-```python
+```text
 In [14]:
 
 %%file pymyarray2.c
@@ -568,7 +568,7 @@ setup(ext_modules=[Extension("pymyarray2", ["pymyarray2.c"])])
 
 Overwriting setup2.py
 
-```python
+```text
 In [16]:
 
 !python setup2.py build_ext --inplace

@@ -150,6 +150,11 @@ A Tour of Life (Pyrad's Notes!)
    :caption: Java:
 
    Java/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Tools & References:
+
    Git/index
    MySQL/index
    Markdown/index

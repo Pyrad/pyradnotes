@@ -1,4 +1,6 @@
 
+# Geometry Related
+
 ## Computational Geometry Lecture & Notes
 
 ### CMSC 754 - Computational Geometry - Fall 2021 - Dave Mount

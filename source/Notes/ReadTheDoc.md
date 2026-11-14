@@ -58,3 +58,15 @@ if os.environ.get('READTHEDOCS', None) == 'True':
 
 
 
+## 历史归档：2026-11-14 构建配置改造
+
+以下做法在 2026-11-14 的整理中已从 `source/conf.py` 移除，但作为排障记录保留在这里（`source/pyextensions/` 目录本身也仍保留在仓库中，未删除任何文件）：
+
+- 旧配置通过环境变量 `READTHEDOCS == 'True'` 分成两套：`true` 时把 `pyextensions` 插入 `sys.path` 并加载内置的 `sphinxcontrib_mermaid_v071.mermaid`，本地则加载系统的 `sphinxcontrib.mermaid`。这导致线上使用内置的 MyST 0.18.1、markdown-it-py 2.1.0、PyYAML 6.0，而本地使用新版本，两边解析结果不一致。现统一改用 `requirements.txt` / `.readthedocs.yaml` 声明依赖，本地与线上同一套版本。
+- 曾有两个调试函数 `dbg_show_py_package_path()` / `dbg_show_rtd_py_package_paths()`，由 `enable_debug = True` 开启，用来打印 ReadTheDocs 构建机上的包列表。其中硬编码的路径是 `/home/docs/checkouts/readthedocs.org/user_builds/pyrads-notes/envs/latest/lib/python3.7/site-packages`（Python 3.7 环境，已下线）。
+- MathJax 3.2.2 的本地副本来自 <https://github.com/mathjax/MathJax/archive/refs/tags/3.2.2.zip>，其 `es5` 目录被直接复制到 `source/_static/es5`，因此 `mathjax_path` 设为 `es5/tex-chtml.js`。该配置目前仍然保留，以便离线渲染公式。
+- 2023-02-01 的记录：加入 `myst_enable_extensions = ["dollarmath"]` 后，`$` / `$$` 公式在生成的 HTML 中仍疑似渲染不正确。此问题当时未闭环，若后续调整公式渲染请一并复查。
+- 已弃用的旧方案（recommonmark、`source_parsers`、`sphinx_markdown_tables` 表格转换、`AutoStructify`）不再写入配置；MyST 现已原生支持 GFM 表格。
+
+
+

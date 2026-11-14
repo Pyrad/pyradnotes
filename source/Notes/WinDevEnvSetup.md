@@ -59,7 +59,7 @@
 
 version 1.4 之后，
 
-```json
+```text
 "actions": [
    ...
    // { "command": {"action": "paste", ...}, "keys": "ctrl+v" }, <------ THIS LINE
@@ -68,7 +68,7 @@ version 1.4 之后，
 
 version 1.4 之前
 
-```json
+```text
 "keybindings": [
    ...
    // { "command": "paste", "keys": "ctrl+v" }, <------ THIS LINE
@@ -105,7 +105,7 @@ C:\Windows\System32\drivers\etc\hosts
 
 这个文件的内容如下，其中指出了 GitHub的repo地址。
 
-```txt
+```text
 # GitHub520 Host Start
 140.82.112.26                 alive.github.com
 140.82.112.5                  api.github.com
@@ -1462,7 +1462,6 @@ How to install & use powerline in shell
 
 #### MSYS2 on Windows "Ctrl + D" doens't work issue
 
----
 
 在 Window 7 + msys2 + tabby的环境下，最终发现可以使用 `Ctrl` + `Z` ，然后敲击回车键（`Enter`），最终达到 `Ctrl` + `D` 的效果。
 
@@ -1560,7 +1559,7 @@ How to install & use powerline in shell
 
   - Working Directory：选择一个目录，是terminal启动时的默认路径
 
-  - Icon：这项目前还不清楚如何设置才能使tab显示图标（已经于2022-06-25解决，即用`html`标记的写法：`<img src="D:/procs/msys64/mingw64.ico">`）
+  - Icon：这项目前还不清楚如何设置才能使tab显示图标（已经于2022-06-25解决，即用`html`标记的写法：`<img src="path/to/mingw64.ico">`）
 
   - **Environment**中设置启动环境变量
   

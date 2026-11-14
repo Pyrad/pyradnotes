@@ -140,7 +140,7 @@ print(type(msg))
 
 上面打印的结果是
 
-```python
+```text
 <class 'str'>
 Good day today
 ```

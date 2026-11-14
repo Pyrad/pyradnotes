@@ -30,7 +30,13 @@ May 17, 2022 22:28
 
 - Download the repository files (or just clone it to local)
 
-- Use command `make html` to build
+- Install the build dependencies once (Python 3.10+):
+
+  ```bash
+  python -m pip install -r requirements.txt
+  ```
+
+- Use command `make html` to build (on Windows: `make.bat html`)
 
 - Open the file `.\build\html\index.html` to view notes
 
@@ -43,6 +49,6 @@ May 17, 2022 22:28
 Here are some useful links, relating to **Sphinx**, **reStructuredText**, **ReadTheDocs** and so on.
 
 - [Sphinx使用手册](https://zh-sphinx-doc.readthedocs.io/en/latest/index.html) （[其目录](https://zh-sphinx-doc.readthedocs.io/en/latest/contents.html)）
-- [Sphinx Docs](http://www.sphinxsearch.com/docs/)
+- [Sphinx Documentation](https://www.sphinx-doc.org/)
 - [reStructuredText(rst)快速入门语法说明](https://www.jianshu.com/p/1885d5570b37)
 - [*Read the Docs* Tutorial](https://docs.readthedocs.io/en/stable/tutorial/)

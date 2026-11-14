@@ -130,7 +130,7 @@ class Comedian:
 	- 第一种办法是用圆括号`()`分隔多行
 	- 第二种办法是使用反斜杠`\`分隔多行
 
-```python
+```text
 # 1st way
 >>> name = "Eric"
 >>> profession = "comedian"
@@ -213,7 +213,7 @@ SyntaxError: invalid syntax
 
 - 在f-string中表达式求值的部分，不能使用反斜杠`\`
 	- 代替办法就是先求值，再使用求值之后的变量
-```python
+```text
 >>> f"{\"Eric Idle\"}"
   File "<stdin>", line 1
     f"{\"Eric Idle\"}"

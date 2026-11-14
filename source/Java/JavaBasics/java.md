@@ -1427,7 +1427,7 @@ public static boolean symmetry() {
   - 当数组中节点数大于8的时候，就把链表转换成红黑树
   - 当数组中节点数小于6的时候，就把红黑树转换成链表
 
-  ![HashMap implementation](../../_static/HashMap.impl.PNG)
+  ![HashMap implementation](../../_static/HashMap.impl.png)
 
 - 数组初始化
 

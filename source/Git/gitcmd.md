@@ -806,7 +806,7 @@ rm .git/refs/remotes/origin/<name of branch>
 
 - 然后，把要拷贝的local git branch，直接使用如下命令push即可，
 
-  ```shelll
+  ```bash
   git push <path_to_another_repo> <my_branch_name_in_repo_A>:<my_branch_name_in_repo_B>
   ```
   

@@ -667,7 +667,7 @@ autocmd BufNewFile,BufFilePre,BufRead *.md set filetype=markdown
 
 version 1.4 之后，
 
-```json
+```text
 "actions": [
    ...
    // { "command": {"action": "paste", ...}, "keys": "ctrl+v" }, <------ THIS LINE
@@ -676,7 +676,7 @@ version 1.4 之后，
 
 version 1.4 之前
 
-```json
+```text
 "keybindings": [
    ...
    // { "command": "paste", "keys": "ctrl+v" }, <------ THIS LINE

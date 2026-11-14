@@ -1,0 +1,33 @@
+name: docs-build
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # Build on Linux on purpose: it catches case-sensitive path mistakes
+      # (e.g. image.PNG referenced as image.png) that Windows hides.
+      # Strict mode keeps new Sphinx warnings out of the repository.
+      - name: Build HTML (strict)
+        run: make html SPHINXOPTS="-W --keep-going"
+
+      # 2500+ external links: run this only on manual dispatches.
+      - name: Check external links
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: make linkcheck

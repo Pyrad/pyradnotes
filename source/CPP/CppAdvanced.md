@@ -165,7 +165,7 @@ This file shows some advanced usages of C/C++
 
 也许能解决下面的问题，但还没时（2023年10月3日19:32:26）
 
-```bash
+```text
 FAILED: pyrun/bpyrun.dll pyrun/libbpyrun.dll.a
 
 cmd.exe /C "cd . && D:\procs\msys64\mingw64\bin\c++.exe -O3 -DNDEBUG -shared -o pyrun\bpyrun.dll -Wl,--out-implib,pyrun\libbpyrun.dll.a -Wl,--major-image-version

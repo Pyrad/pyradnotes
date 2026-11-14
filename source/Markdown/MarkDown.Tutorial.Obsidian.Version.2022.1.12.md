@@ -991,7 +991,7 @@ while(i < 100):
 print "Good bye!"
 ```
 
-```txt
+```text
 这是一段
 突出显示的
 文本内容

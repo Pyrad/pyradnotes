@@ -1,4 +1,4 @@
-## How to use clang-tidy
+# How to use clang-tidy
 
 - Configure clang-tidy
   
